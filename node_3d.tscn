@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://ng3c1s0sgivx"]
+
+[ext_resource type="Script" uid="uid://byh1sset8ytm2" path="res://script/player.gd" id="1_a202f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4xowi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a0tk4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3fl7"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.301008, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_4xowi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(13.573322, 0, 0, 0, 0.9999995, 0, 0, 0, 15.295028, 0, 0, 0)
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(-13.024931, 0, 0, 0, 1, 0, 0, 0, 14.977476, 0, 0, 0)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0040326, 0)
+script = ExtResource("1_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("CapsuleMesh_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("CapsuleShape3D_r3fl7")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+transform = Transform3D(0.9982978, 0.032486606, -0.048435662, -0.023403859, 0.9838413, 0.17750646, 0.053419583, -0.17607072, 0.982927, -0.0472008, 0.87502384, 0.26150346)
+fov = 89.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CharacterBody3D"]
